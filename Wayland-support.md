@@ -1,4 +1,3 @@
-## Wayland
 ### Tablet not working in game
 
 If you noticed your tablet isn't working in-game but only on your desktop, that's because of **Absolute mode**:
