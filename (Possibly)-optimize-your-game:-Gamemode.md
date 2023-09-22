@@ -1,3 +1,5 @@
+## Installing Gamemode
+
 [Gamemode](https://github.com/FeralInteractive/gamemode) is a tool which **might improve your gaming** depending on your system; to use it:
 - **Install it** depending on your distro (you can pretty much google how xD)
 - Edit **~/.local/bin/osu-wine** and add `gamemoderun` to `LAUNCH_ARGS`:
