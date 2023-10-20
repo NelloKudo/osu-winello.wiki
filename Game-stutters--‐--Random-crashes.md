@@ -14,10 +14,21 @@ Changing kernel is _a bit_ more long of a process, but if you're using Grub I su
 
 This will probably fix your problems! 🥳 
 
-## Random crashes
+## Random crashes / freezes
 
 The easiest fix to many problems is to simply **recreate your Wineprefix**, you can do that with:
 ```
 osu-wine --fixprefix
 ```
-Open the game and see whether anything changed!
+
+If that didn't help, you might need to **disable fsync**. Edit `~/.local/bin/osu-wine`:
+
+```
+nano ~/.local/bin/osu-wine
+```
+
+And comment out `WINEFSYNC=1` just like in the picture below:
+
+![image](https://github.com/NelloKudo/osu-winello/assets/98063377/6ed897d2-4d4d-4a53-a0b1-3c953afbadbe)
+
+Save with CTRL+O and exit with CTRL+X. **Open the game** and see whether anything changed! :)
