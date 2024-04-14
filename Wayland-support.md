@@ -25,4 +25,6 @@ The fix for this is to install a patched package for XWayland, you can use the f
 * **Arch Linux**: Grab [xorg-xwayland-osu](https://aur.archlinux.org/packages/xorg-xwayland-osu) from AUR.
 * **Fedora**: Follow the instructions at here: [Patched XWayland](https://software.opensuse.org//download.html?project=home%3Ahwsnemo%3Axwayland&package=xorg-x11-server-Xwayland)
 
+Note for Fedora users: you might need to run `sudo dnf distro-sync --repo home_hwsnemo_xwayland` to properly install it.
+
 Reboot and you should be good.
