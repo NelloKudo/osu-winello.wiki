@@ -1,42 +1,20 @@
-[Gosumemory](https://github.com/l3lackShark/gosumemory) actually works flawlessly with this script!
+[Gosumemory](https://github.com/l3lackShark/gosumemory) is now built-in with the script!
 
-### Downloading Gosumemory
+## Installing Gosumemory
 
-Let's start from **downloading the latest release from their GitHub** and make sure to grab the **Linux binary**: 
-- [Gosumemory download](https://github.com/l3lackShark/gosumemory/releases/)
-
-Then just extract it and make the binary executable. A short way I'd do it is:
+To install it simply run:
 ```
-mkdir -p ~/Downloads/gosumemory
-unzip -q ~/Downloads/gosumemory_linux_amd64.zip -d ~/Downloads/gosumemory/
-chmod +x ~/Downloads/gosumemory/gosumemory
-ln -s /home/$USER/Downloads/gosumemory/gosumemory /home/$USER/.local/bin
+osu-wine --gosumemory
 ```
-This will make so that `gosumemory` can be launched from your terminal after relaunching it.
+and make sure to launch if **after** your game is already running!
 
-### Config setup
+## Updating to latest Gosumemory version
 
-Run the command once and **ignore any error output**:
-```
-gosumemory
-```
-
-Now **edit the following file**:
+When a Gosumemory update ever releases, I'll probably update the script with the newer link. In order to update though, you'll need to remove the old version and update like this:
 
 ```
-nano ~/Downloads/gosumemory/config.ini
+rm -rf ~/.local/share/osuconfig/gosumemory
+osu-wine --gosumemory
 ```
 
-And set the following options ((remember you can get your Songs folder path with `osu-wine --info`)):
-
-```
-wine = true
-path = /path/to/osu!/Songs
-```
-
-Save with CTRL+O, exit with CTRL+X and you're done. Now you can launch gosumemory whenever with:
-```
-sudo gosumemory
-```
-
-Yeah, sudo is **needed to read /proc**!
+If I miss the update though, you can manually update it by downloading the latest **Windows** release from their GitHub and replace the files within it with the ones in `~/.local/share/osuconfig/gosumemory`. Launching `osu-wine --gosumemory` after that should do the trick!
