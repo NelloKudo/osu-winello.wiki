@@ -21,13 +21,13 @@ The easiest fix to many problems is to simply **recreate your Wineprefix**, you 
 osu-wine --fixprefix
 ```
 
-If that didn't help, you might need to **disable fsync**. Edit `~/.local/bin/osu-wine`:
+If that didn't help, you might need to **disable fsync** or **not hide Wine version**. Edit `~/.local/bin/osu-wine`:
 
 ```
 nano ~/.local/bin/osu-wine
 ```
 
-And comment out `WINEFSYNC=1` just like in the picture below:
+And comment out `WINEFSYNC=1` or `WINE_BLOCK_GET_VERSION=1` just like in the picture below:
 
 ![image](https://github.com/NelloKudo/osu-winello/assets/98063377/6ed897d2-4d4d-4a53-a0b1-3c953afbadbe)
 
