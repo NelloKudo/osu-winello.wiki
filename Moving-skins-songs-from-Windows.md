@@ -9,4 +9,4 @@ In order to **use Windows' maps/skins**, you need to:
 
 If you want to use the osu! folder without mounting Windows' partition every time, you need to **mount your partition at startup**.
 
-Refer to [this](https://forum.endeavouros.com/t/how-to-ntfs3-and-steam/20052) if your disk is NTFS, otherwise just look up on Google on how to automount a partition in Linux 🥳 
+Refer to [this](https://github.com/ValveSoftware/Proton/wiki/Using-a-NTFS-disk-with-Linux-and-Windows) if your disk is NTFS, otherwise just look up on Google on how to automount a partition in Linux 🥳 
