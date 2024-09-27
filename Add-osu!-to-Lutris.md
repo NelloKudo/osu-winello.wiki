@@ -4,9 +4,11 @@ If you don't know what **Lutris** is, just google it or install it from this lin
 
 ![image](https://github.com/NelloKudo/osu-winello/assets/98063377/4f045d7e-d121-42a2-8614-649a4a717424)
 
-After doing that (and launching it at least one first time), run:
-```
-osu-wine --lutris
-```
+To add osu-winello, simply go to the + icon in the top-left and select `"Add locally installed game"` .
 
-..and just follow what the script writes 🥳 
+Set:
+- **osu!** as the name
+- **Native (Linux)** for the runner
+- `/home/username/.local/bin/osu-wine` for the executable
+
+That's pretty much it. It should now launch fine!
