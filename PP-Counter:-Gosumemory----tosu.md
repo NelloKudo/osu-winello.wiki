@@ -12,4 +12,4 @@ osu-wine --gosumemory
 osu-wine --tosu
 ```
 
-and make sure to launch them **after** your game is already running!
+This will make tosu/gosumemory start up alongside osu! the next time you launch osu! normally with `osu-wine`. To remove them, just run `osu-wine --disable-memory-reader`.
