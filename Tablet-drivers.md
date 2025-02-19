@@ -15,4 +15,4 @@ sudo add-apt-repository ppa:dotnet/backports
 ## Tablet not working in-game (Wayland):
 
 Refer to this wiki page:
-- [Tablet not working in Wayland](https://github.com/NelloKudo/osu-winello/wiki/Wayland-support#tablet-not-working-in-game)
+- [Tablet problems](https://github.com/NelloKudo/osu-winello/wiki/Tablet-problems#tablet-not-working-in-game)
