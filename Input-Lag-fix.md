@@ -20,7 +20,7 @@ First of all, check whether you're on **Wayland** or **X11** with this command:
 echo $XDG_SESSION_TYPE
 ```
 
-If you're on **Wayland**, then refer to [this](https://github.com/NelloKudo/osu-winello/wiki/Wayland-support#tablet-not-working-in-game) and set tweaks for Artist Mode as written there.
+If you're on **Wayland**, then refer to [this](https://github.com/NelloKudo/osu-winello/wiki/Tablet-problems#tablet-not-working-in-game) and set tweaks for Artist Mode as written there.
 
 
 
