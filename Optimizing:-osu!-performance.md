@@ -11,12 +11,12 @@ If you are using a tiling window manager like i3 or Hyprland, set osu! to **bord
 - [Desktop Environments](#desktop-environments)
   - [GNOME](#gnome)
   - [KDE Plasma](#kde)
-    - [KDE - Xorg (X11)](#kde-xorg-x11)
-    - [KDE - Wayland](#kde-wayland)
+    - [KDE - X11](#kde---x11)
+    - [KDE - Wayland](#kde---wayland)
   - [Cinnamon](#cinnamon)
   - [XFCE](#xfce)
 - [Window Managers](#window-managers)
-  - [X11 Window Managers (i3, bspwm, etc.)](#x11-window-managers)
+  - [X11 Window Managers (i3, bspwm, etc.)](x11-window-managers-i3-bspwm-etc)
   - [Hyprland](#hyprland)
 - [Optimizing Performance](#optimizing-performance)
   - [GameMode](#gamemode)
@@ -35,7 +35,7 @@ If you are using a tiling window manager like i3 or Hyprland, set osu! to **bord
 
 KDE works great for osu!, in both X11 and Wayland, but there are some needed changes.
 
-#### KDE - Xorg (X11)
+#### KDE - X11
 
 Without disabling compositing (which you can do with `shift + alt + f12`), osu! will probably feel very iffy.
 
@@ -61,7 +61,7 @@ Input and visual latency can be further lowered on Wayland by forcing tearing.
 
 ![image](https://github.com/user-attachments/assets/c70575c9-d3fd-43cf-9d2b-fbbcae3f0a19)
 
-## Cinnamon
+### Cinnamon
 
 Cinnamon doesn't automatically disable compositing for fullscreen apps:
 - Go to Settings > General
@@ -69,7 +69,7 @@ Cinnamon doesn't automatically disable compositing for fullscreen apps:
 
 ![image](https://github.com/user-attachments/assets/56a01756-6bf9-47d7-a82e-9ccf6cd5cc6e)
 
-## XFCE
+### XFCE
 
 XFCE also needs compositing to be disabled before playing:
 - Go to Settings > Window Manager Tweaks
@@ -83,11 +83,15 @@ This can't sadly be automated unless you make a script that disables/enables it 
 
 Another alternative is using `picom` instead, which works even better (and it's automated) all by setting: `unredir-if-possible = true`
 
-## X11 Window Managers (i3, bspwm etc..)
+---
+
+## Window Managers
+
+### X11 Window Managers (i3, bspwm etc..)
 
 If you use `picom` for compositor in your configuration, setting `unredir-if-possible = true` in picom's config file will make sure it turns off when fullscreen apps (like osu!) are launched.
 
-## Hyprland
+### Hyprland
 
 Hyprland allows enabling tearing for fullscreen apps, edit `hyprland.conf` and set:
 ```
