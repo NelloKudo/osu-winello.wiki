@@ -16,7 +16,7 @@ If you are using a tiling window manager like i3 or Hyprland, set osu! to **bord
   - [Cinnamon](#cinnamon)
   - [XFCE](#xfce)
 - [Window Managers](#window-managers)
-  - [X11 Window Managers (i3, bspwm, etc.)](x11-window-managers-i3-bspwm-etc)
+  - [X11 Window Managers (i3, bspwm, etc.)](#x11-window-managers-i3-bspwm-etc)
   - [Hyprland](#hyprland)
 - [Optimizing Performance](#optimizing-performance)
   - [GameMode](#gamemode)
@@ -149,7 +149,7 @@ Then paste the following into it:
 @userOrGroup         -       nice           -10
 ```
 
-Save with `ctrl+x`, rhen reboot.
+Save with `ctrl+x`, then reboot.
 
 ---
 
