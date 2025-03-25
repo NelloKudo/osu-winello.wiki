@@ -1,4 +1,106 @@
-## Optimizing: gamemode
+# Optimizing osu! on Linux
+
+There are many desktop environments and window managers available for Linux, each with unique implementations and behaviors. This guide provides optimized settings for various DEs and WMs to ensure the best osu! experience with minimal input lag and graphical glitches.
+
+If you are using a tiling window manager like i3 or Hyprland, set osu! to **borderless fullscreen** to prevent workspace-switching issues. This setting does not introduce input lag.
+
+---
+
+## Index
+
+- [Desktop Environments](#desktop-environments)
+  - [GNOME](#gnome)
+  - [KDE Plasma](#kde)
+    - [KDE - Xorg (X11)](#kde-xorg-x11)
+    - [KDE - Wayland](#kde-wayland)
+  - [Cinnamon](#cinnamon)
+  - [XFCE](#xfce)
+- [Window Managers](#window-managers)
+  - [X11 Window Managers (i3, bspwm, etc.)](#x11-window-managers)
+  - [Hyprland](#hyprland)
+- [Optimizing Performance](#optimizing-performance)
+  - [GameMode](#gamemode)
+  - [NTSync](#ntsync)
+  - [Realtime Permissions](#realtime-permissions)
+
+---
+## Desktop Environments
+
+### GNOME
+
+- GNOME X11 sessions disable compositor for fullscreen apps by default, hence there should be no problems with it by default.
+- GNOME Wayland doesn't support (_yet_) allowing tearing for fullscreen apps, so for the time being the default experience is the best possible.
+
+### KDE
+
+KDE works great for osu!, in both X11 and Wayland, but there are some needed changes.
+
+#### KDE - Xorg (X11)
+
+Without disabling compositing (which you can do with `shift + alt + f12`), osu! will probably feel very iffy.
+
+If you don't want to permanently disable it, you can add a rule that only disables it for osu! this way:
+- Launch osu! and make it windowed
+- Right click on the top bar, then go to: More Actions > Configure Special Application Settings
+- Click on **"Add property.."**, search for **"Block compositing"** and set it to **"Force"** and **yes**.
+- Apply and save, osu! will now block compositing when it's launched!
+
+![image](https://github.com/user-attachments/assets/262283ab-18a5-497d-844e-791172537017)
+
+
+#### KDE - Wayland
+
+Input and visual latency can be further lowered on Wayland by forcing tearing.
+
+**WARNING**: There's been reports that tearing could lead to system freezes, please disable it in Settings > Window Rules if you get the issue.
+
+- Launch osu! and make it windowed
+- Right click on the top bar, then go to: More Actions > Configure Special Application Settings
+- Click on **"Add property.."**, search for **"Allow tearing"** and set it to **"Force"** and **yes**.
+- Apply and save, osu! will now allow tearing and feel way better!
+
+![image](https://github.com/user-attachments/assets/c70575c9-d3fd-43cf-9d2b-fbbcae3f0a19)
+
+## Cinnamon
+
+Cinnamon doesn't automatically disable compositing for fullscreen apps:
+- Go to Settings > General
+- Toggle **"Disable compositing for full-screen windows"**
+
+![image](https://github.com/user-attachments/assets/56a01756-6bf9-47d7-a82e-9ccf6cd5cc6e)
+
+## XFCE
+
+XFCE also needs compositing to be disabled before playing:
+- Go to Settings > Window Manager Tweaks
+- In the "Compositor" tab, untick **"Enable display compositing"**
+
+![image](https://github.com/user-attachments/assets/d9cc9067-0308-4b8a-806e-c6d65f50956e)
+
+This can't sadly be automated unless you make a script that disables/enables it after launching/closing the game, something like:
+ 
+`xfconf-query -c xfwm4 -p /general/use_compositing -s false ; osu-wine ; xfconf-query -c xfwm4 -p /general/use_compositing -s true`
+
+Another alternative is using `picom` instead, which works even better (and it's automated) all by setting: `unredir-if-possible = true`
+
+## X11 Window Managers (i3, bspwm etc..)
+
+If you use `picom` for compositor in your configuration, setting `unredir-if-possible = true` in picom's config file will make sure it turns off when fullscreen apps (like osu!) are launched.
+
+## Hyprland
+
+Hyprland allows enabling tearing for fullscreen apps, edit `hyprland.conf` and set:
+```
+allow_tearing = true
+windowrulev2 = immediate, class:^(osu!.exe)$
+```
+After this, launch osu! and you'll immediately notice the game runs way better.
+
+---
+
+## Optimizing Performance
+
+### Gamemode
 
 One way to optimize osu! and prevent lag/stutters is using [gamemode](https://github.com/FeralInteractive/gamemode):
 
@@ -10,7 +112,6 @@ One way to optimize osu! and prevent lag/stutters is using [gamemode](https://gi
 Save with `ctrl+x`, try launching osu! and see if it runs any better.
 - If you feel like it introduced input lag, make sure to remove gamemode.
 
-
 While your game's running, you can check if your CPU's governor has changed to performance with:
 
 ```
@@ -18,7 +119,7 @@ cat /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
 ```
 If it didn't, please troubleshoot more at [here](https://wiki.archlinux.org/title/GameMode) or consider using something else like [auto-cpufreq](https://github.com/AdnanHodzic/auto-cpufreq).
 
-## Optimizing: NTSync
+### NTSync
 
 Our `wine-osu` supports [NTSync](https://gitlab.winehq.org/wine/wine/-/merge_requests/7226), the new (and better) alternative to esync/fsync: to use it, please make sure you're on Kernel >= 6.14 or on a patched kernel like `CachyOS`, `Nobara` or `Xanmod`.
 
@@ -26,7 +127,7 @@ Enabling it only takes setting `WINENTSYNC=1` in config files: `nano ~/.local/sh
 
 ![image](https://github.com/user-attachments/assets/95edd6de-1976-4d61-996a-13e001695d36)
 
-## Optimizing: Realtime permissions
+### Realtime permissions
 
 `wine-osu` also supports setting Wine-Staging's [realtime permissions](https://gitlab.winehq.org/wine/wine-staging/-/wikis/Configuration/Environment-Variables#realtime-priorities):
 
@@ -45,3 +146,7 @@ Then paste the following into it:
 ```
 
 Save with `ctrl+x`, rhen reboot.
+
+---
+
+By following these optimizations, you can ensure osu! runs with minimal latency and maximum performance on your Linux setup!
