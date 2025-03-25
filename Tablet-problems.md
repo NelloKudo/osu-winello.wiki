@@ -1,20 +1,13 @@
 ### Tablet not working in game
 
-If you noticed your tablet isn't working in-game but only on your desktop, that's because of **Absolute mode**:
+`Artist Mode` is needed for OpenTabletDriver to work in-game on Wayland: if the cursor feels slow, please refer at:
+- [OpenTabletDriver's Wiki](https://opentabletdriver.net/Wiki/FAQ/Linux#libinput-smoothing)
+- [Optimizing: osu! performance](https://github.com/NelloKudo/osu-winello/wiki/Optimizing:-osu!-performance)
 
-![image](https://github.com/NelloKudo/osu-winello/assets/98063377/931a0d2c-b6e4-41f8-a1ed-e4534d735bd1)
+---
 
-There are two possible fixes:
-- Using `WINE_ENABLE_ABS_TABLET_HACK=2` in `~/.local/bin/osu-wine`
-- Setting OTD to Artist Mode
+If you still want to use Absolute mode on Wayland, add `WINE_ENABLE_ABS_TABLET_HACK=2` to `~/.local/share/osuconfig/configs/example.cfg`.
 
-To make up for Artist Mode's input latency though, you need to set some stuff in `/etc/libinput/local-overrides.quirks`. You can quickly do it like this:
+Example: `nano ~/.local/share/osuconfig/configs/example.cfg`
 
-```
-sudo mkdir -p /etc/libinput
-echo '[OpenTabletDriver Virtual Tablets]
-MatchName=OpenTabletDriver*
-AttrTabletSmoothing=0' | sudo tee -a /etc/libinput/local-overrides.quirks
-```
-
-Reboot, and your tablet should now be working.
+![image](https://github.com/user-attachments/assets/7f5c8c1a-f131-4835-b8f8-8a91b2294a9e)
