@@ -13,4 +13,4 @@ Example, assuming my disk is mounted at `/data`:
 PRESSURE_VESSEL_FILESYSTEMS_RW=/data osu-wine
 ```
 
-You can also just add that to `~/.local/bin/osu-wine` and it should work fine as well.
+You can also just add that to `~/.local/share/osuconfig/configs/example.cfg` and it should work fine as well.
