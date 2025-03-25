@@ -1,18 +1,9 @@
 ## Game stuttering
 
-While there might be a lot of reasons behind this, what mostly matter are:
-- **CPU Scheduler**
-- **Kernel in-use**
+If your game is stuttering, please refer at the link below:
+- [Optimizing: osu! performance](https://github.com/NelloKudo/osu-winello/wiki/Optimizing:-osu!-performance)
 
-The easiest way to change **CPU Scheduler** is to use [Gamemode](https://github.com/NelloKudo/osu-winello/wiki/(Possibly)-optimize-your-game:-Gamemode); you can refer to the link below:
-- [Installing Gamemode](https://github.com/NelloKudo/osu-winello/wiki/(Possibly)-optimize-your-game:-Gamemode)
-
-Changing kernel is _a bit_ more long of a process, but if you're using Grub I suggest:
-- Install [Liquorix Kernel](https://liquorix.net/) according to their website [here](https://liquorix.net/).
-- Run `sudo update-grub`
-- Reboot and select `linux-lqx` from **Advanced Options** in Grub.
-
-This will probably fix your problems! 🥳 
+At last, if any of those didn't fix, consider changing your kernel to an optimized one like CachyOS, Liquorix or XanMod.
 
 ## Random crashes / freezes
 
@@ -21,14 +12,6 @@ The easiest fix to many problems is to simply **recreate your Wineprefix**, you 
 osu-wine --fixprefix
 ```
 
-If that didn't help, you might need to **disable fsync** or **not hide Wine version**. Edit `~/.local/bin/osu-wine`:
-
-```
-nano ~/.local/bin/osu-wine
-```
-
-And comment out `WINEFSYNC=1` or `WINE_BLOCK_GET_VERSION=1` just like in the picture below:
-
-![image](https://github.com/NelloKudo/osu-winello/assets/98063377/6ed897d2-4d4d-4a53-a0b1-3c953afbadbe)
-
-Save with CTRL+O and exit with CTRL+X. **Open the game** and see whether anything changed! :)
+If that didn't help:
+- Check out: [osu! logo shows up, game not launching](https://github.com/NelloKudo/osu-winello/wiki/osu!-logo-shows-up,-but-game-not-launching)
+- Ask for help on Discord sending the logs file at: `~/.local/share/osuconfig/winello.log`
