@@ -21,7 +21,7 @@ sudo pacman -Rdd pulseaudio
 
 Then install it with:
 ```
-sudo pacman -Sy --needed --noconfirm pipewire pipewire-pulse pipewire-alsa wireplumber
+sudo pacman -S --needed --noconfirm pipewire pipewire-pulse pipewire-alsa wireplumber
 ```
 
 **Manjaro** users can install their distro's own package: `sudo pacman -S --needed --noconfirm manjaro-pipewire`
