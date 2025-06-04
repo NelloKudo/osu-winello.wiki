@@ -95,7 +95,11 @@ If you use `picom` for compositor in your configuration, setting `unredir-if-pos
 
 Hyprland allows enabling tearing for fullscreen apps, edit `hyprland.conf` and set:
 ```
-allow_tearing = true
+general {
+  .... // the rest of your config
+  allow_tearing = true
+}
+
 windowrulev2 = immediate, class:^(osu!.exe)$
 ```
 After this, launch osu! and you'll immediately notice the game runs way better.
