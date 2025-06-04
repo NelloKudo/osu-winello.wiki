@@ -1,5 +1,6 @@
-Thanks to **gonX's low-latency audio patch**, it is possible to get even lower latency than
-the one the game defaults to after changing some settings in PipeWire.
+Thanks to **gonX's low-latency audio patch**, it's possible to achieve even lower latency than the game's default by adjusting certain PipeWire settings.
+
+As of **wine-osu 10.8 and later**, the audio backend automatically negotiates a buffer size of **2× the minimum quantum** instead of 1×, due to recent stability issues with PipeWire at very low period sizes. (e.g. if you want 64/48000, you need to set 32/48000 in PipeWire's config files).
 
 ### Changing PipeWire settings
 
@@ -13,9 +14,9 @@ Now edit the `pipewire-pulse.conf` file in that folder:
 nano ~/.config/pipewire/pipewire-pulse.conf
 ```
 
-Here, you might want to push your latency **as far as possible**: starting from 256, try to find the **closest value to 32** which makes your sound stable/not cracking. It pretty much depends on your config, **there's not a default value**!
+Here, you might want to push your latency **as far as possible**: starting from 128 (default), try to find the **closest value to 32** which makes your sound stable/not cracking. It pretty much depends on your config, **there's not a default value**!
 
-I highly recommend starting from 128/64, I'll use 64. Uncomment the following lines under `pulse.properties`:
+I highly recommend starting from **64**. Uncomment the following lines under `pulse.properties`:
 
 ```
 pulse.min.req          = 64/48000
@@ -40,7 +41,9 @@ Then **launch osu!** and run the following:
 pw-top
 ```
 
-If among that bunch of options, **osu! is running at the quants you've set in config**, then you're good to go!
+If among that bunch of options, **osu! is running at **2x quants** you've set in config**, then you're good to go!
+
+**- (Example with 32/4800):**
 
 ![image](https://github.com/NelloKudo/osu-winello/assets/98063377/50604057-299f-4c5a-9e25-182176bca703)
 
