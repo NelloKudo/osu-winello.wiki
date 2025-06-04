@@ -129,7 +129,9 @@ If it didn't, please troubleshoot more at [here](https://wiki.archlinux.org/titl
 
 ### NTSync
 
-Our `wine-osu` supports [NTSync](https://gitlab.winehq.org/wine/wine/-/merge_requests/7226), the new (and better) alternative to esync/fsync: to use it, please make sure you're on Kernel >= 6.14 or on a patched kernel like `CachyOS`, `Nobara` or `Xanmod`.
+WARNING: NTSync may cause random freezes in the song selection.
+
+Our `wine-osu` supports [NTSync](https://gitlab.winehq.org/wine/wine/-/merge_requests/7226), the new alternative to esync/fsync: to use it, please make sure you're on Kernel >= 6.14 with the module loaded or on a patched kernel like `CachyOS`, `Nobara` or `Xanmod`.
 
 Enabling it only takes setting `WINENTSYNC=1` in config files: `nano ~/.local/share/osuconfig/configs/example.cfg`
 
