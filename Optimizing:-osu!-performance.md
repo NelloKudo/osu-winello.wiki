@@ -47,6 +47,7 @@ If you don't want to permanently disable it, you can add a rule that only disabl
 
 ![image](https://github.com/user-attachments/assets/262283ab-18a5-497d-844e-791172537017)
 
+It is also recommended to play in **borderless fullscreen** due to some issues with alt-tabbing, just set it and relaunch the game if you're having issues.
 
 #### KDE - Wayland
 
