@@ -105,6 +105,8 @@ windowrulev2 = immediate, class:^(osu!.exe)$
 ```
 After this, launch osu! and you'll immediately notice the game runs way better.
 
+If you have issues with tablet on Hyprland, see [this](https://github.com/NelloKudo/osu-winello/wiki/Tablet-problems#hyprland-issues-with-opentabletdriver).
+
 ---
 
 ## Optimizing Performance
