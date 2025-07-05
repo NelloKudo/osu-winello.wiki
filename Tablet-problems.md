@@ -11,3 +11,22 @@ If you still want to use Absolute mode on Wayland, add `WINE_ENABLE_ABS_TABLET_H
 Example: `nano ~/.local/share/osuconfig/configs/example.cfg`
 
 ![image](https://github.com/user-attachments/assets/7f5c8c1a-f131-4835-b8f8-8a91b2294a9e)
+
+---
+
+### Hyprland issues with OpenTabletDriver
+
+Hyprland needs some special configuration for OpenTabletDriver to work properly:
+
+- Edit your Hyprland config file: `nano ~/.config/hypr/hyprland.conf`
+- Add a `device` section to your config looking like this:
+
+```
+device {
+    name = opentabletdriver-virtual-artist-tablet 
+    output = DP-1
+}
+```
+- Replace `name` with the correct one from `hyprctl devices` (if you're not using Artist mode)
+- Replace `output` with the correct monitor you're mapping your tablet to in `hyprctl monitors`
+- Set OTD's area to cover the whole monitor (if you have multiple monitors, let it cover both!)
