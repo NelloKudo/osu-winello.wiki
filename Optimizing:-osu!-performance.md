@@ -116,6 +116,7 @@ If you have issues with tablet on Hyprland, see [this](https://github.com/NelloK
 One way to optimize osu! and prevent lag/stutters is using [gamemode](https://github.com/FeralInteractive/gamemode):
 
 - Install it with your package manager: ex. `sudo apt install gamemode`
+- Add yourself to the gamemode group: `sudo gpasswd -a $USER gamemode`
 - Add `gamemoderun` to your `LAUNCH_ARGS` with: `nano ~/.local/share/osuconfig/configs/example.cfg`
 
 ![image](https://github.com/user-attachments/assets/766e1b22-4a7c-46d8-a3cd-16be12ee0499)
