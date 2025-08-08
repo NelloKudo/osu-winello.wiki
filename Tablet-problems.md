@@ -12,6 +12,7 @@ Example: `nano ~/.local/share/osuconfig/configs/example.cfg`
 
 ![image](https://github.com/user-attachments/assets/7f5c8c1a-f131-4835-b8f8-8a91b2294a9e)
 
+- `Artist mode` seems to have issues on GNOME, please use this instead.
 ---
 
 ### Hyprland issues with OpenTabletDriver
