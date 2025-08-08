@@ -16,5 +16,5 @@ Fix should be as simple as: `osu-wine --fixprefix`
 If Wine is arguing about a random error (usually starting by c0000..) it probably means you don't have read/write permissions
 in the game's folder.
 
-That usually happens when playing from a custom drive, I recommend following this to mount your external drives properly: https://github.com/ValveSoftware/Proton/wiki/Using-a-NTFS-disk-with-Linux-and-Windows
-
+That usually happens when playing from an external drive, I recommend following this to mount your external drives properly:
+- [osu! folder on external drive](https://github.com/NelloKudo/osu-winello/wiki/osu!-folder-on-external-drive)
