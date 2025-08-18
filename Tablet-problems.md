@@ -15,6 +15,15 @@ Example: `nano ~/.local/share/osuconfig/configs/example.cfg`
 - `Artist mode` seems to have issues on GNOME, please use this instead.
 ---
 
+### KDE Plasma issues with Artist mode
+
+If your tablet is only active on half of your screen, that's because KDE applies its own mapping to monitors to OTD's already existing config:
+- Open KDE's settings, head to tablet settings and set the tablet to cover all monitors.
+
+That way, it will just respect OpenTabletDriver's settings.
+
+----
+
 ### Hyprland issues with OpenTabletDriver
 
 Hyprland needs some special configuration for OpenTabletDriver to work properly:
