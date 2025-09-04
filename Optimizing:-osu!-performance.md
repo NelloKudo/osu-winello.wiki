@@ -4,6 +4,8 @@ There are many desktop environments and window managers available for Linux, eac
 
 If you are using a tiling window manager like i3 or Hyprland, set osu! to **borderless fullscreen** to prevent workspace-switching issues. This setting does not introduce input lag.
 
+If the solutions below don't help with your issue, before reporting try using our fallback `wine-osu-cachy` build based on **wine-cachyos/wine-valve** from **Proton**, with: `WINE_USE_CACHY=true osu-wine`
+
 ---
 
 ## Index
@@ -30,6 +32,10 @@ If you are using a tiling window manager like i3 or Hyprland, set osu! to **bord
 
 - GNOME X11 sessions disable compositor for fullscreen apps by default, hence there should be no problems with it by default.
 - GNOME Wayland doesn't support (_yet_) allowing tearing for fullscreen apps, so for the time being the default experience is the best possible.
+- GNOME has known issues with alt-tab and windowing, sometimes even leading to gnome-shell crashes ([#216](https://github.com/NelloKudo/osu-winello/issues/216)), possible solutions are:
+  - Using borderless fullscreen in-game (doesn't affect latency, unlike Windows)
+  - Using virtual desktop (`osu-wine --winecfg`, enable virtual desktop in the **__Graphics__** tab)
+  - Using the fallback `wine-osu-cachy` build with: `WINE_USE_CACHY=true osu-wine`
 
 ### KDE
 
