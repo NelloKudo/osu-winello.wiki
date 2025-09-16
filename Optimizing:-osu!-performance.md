@@ -2,9 +2,13 @@
 
 There are many desktop environments and window managers available for Linux, each with unique implementations and behaviors. This guide provides optimized settings for various DEs and WMs to ensure the best osu! experience with minimal input lag and graphical glitches.
 
-If you are using a tiling window manager like i3 or Hyprland, set osu! to **borderless fullscreen** to prevent workspace-switching issues. This setting does not introduce input lag.
+---
 
-If the solutions below don't help with your issue, before reporting try using our fallback `wine-osu-cachy` build based on **wine-cachyos/wine-valve** from **Proton**, with: `WINE_USE_CACHY=true osu-wine`
+- If you experience issues with **alt-tabbing** or **switching workspaces**, set osu! to **borderless fullscreen**. This setting does not introduce input lag.
+
+- If the fixes below don’t resolve **freezing issues**, try switching to the **winealsa driver**: `osu-wine --winetricks sound=alsa`
+
+- If none of the fixes below help, please test our fallback build before reporting the issue. You can run the **wine-osu-cachy** build, which is based on **wine-cachyos/wine-valve** from Proton, with: `WINE_USE_CACHY=true osu-wine`
 
 ---
 
