@@ -6,7 +6,8 @@ There are many desktop environments and window managers available for Linux, eac
 
 - If you experience issues with **alt-tabbing** or **switching workspaces**, set osu! to **borderless fullscreen**. This setting does not introduce input lag.
 
-- If the fixes below don’t resolve **freezing issues**, try switching to the **winealsa driver**: `osu-wine --winetricks sound=alsa`
+- If the fixes below don’t resolve **freezing issues**, try switching to the **winealsa driver**: `osu-wine --winetricks sound=alsa`.
+  - You can eventually go back to winepulse with: `osu-wine --winetricks sound=pulse`
 
 - If none of the fixes below help, please test our fallback build before reporting the issue. You can run the **wine-osu-cachy** build, which is based on **wine-cachyos/wine-valve** from Proton, with: `WINE_USE_CACHY=true osu-wine`
 
