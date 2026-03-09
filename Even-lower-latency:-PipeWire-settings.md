@@ -42,7 +42,7 @@ Then **launch osu!** and run the following:
 pw-top
 ```
 
-If among that bunch of options, **osu! is running at **2x quants** you've set in config**, then you're good to go!
+If among that bunch of options, **osu! is running at what you've set in config**, then you're good to go!
 
 **- (Example with 128/48000):**
 
