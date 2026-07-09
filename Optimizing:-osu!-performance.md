@@ -29,11 +29,11 @@ There are many desktop environments and window managers available for Linux, eac
   - [Cinnamon](#cinnamon)
   - [XFCE](#xfce)
 - [Window Managers](#window-managers)
-  - [X11 Window Managers (i3, bspwm, etc.)](#x11-window-managers-i3-bspwm-etc)
   - [Hyprland](#hyprland)
+  - [MangoWM](#mangowm)
+  - [X11 Window Managers (i3, bspwm, etc.)](#x11-window-managers-i3-bspwm-etc)
 - [Optimizing Performance](#optimizing-performance)
   - [GameMode](#gamemode)
-  - [NTSync](#ntsync)
   - [Realtime Permissions](#realtime-permissions)
 
 ---
@@ -47,6 +47,8 @@ There are many desktop environments and window managers available for Linux, eac
   - Using borderless fullscreen in-game (doesn't affect latency, unlike Windows)
   - Using virtual desktop (`osu-wine --winecfg`, enable virtual desktop in the **__Graphics__** tab)
   - Using the fallback `wine-osu-cachy` build with: `WINE_USE_CACHY=true osu-wine`
+
+---
 
 ### KDE
 
@@ -79,6 +81,8 @@ Input and visual latency can be further lowered on Wayland by forcing tearing.
 
 ![image](https://github.com/user-attachments/assets/c70575c9-d3fd-43cf-9d2b-fbbcae3f0a19)
 
+---
+
 ### Cinnamon
 
 Cinnamon doesn't automatically disable compositing for fullscreen apps:
@@ -86,6 +90,8 @@ Cinnamon doesn't automatically disable compositing for fullscreen apps:
 - Toggle **"Disable compositing for full-screen windows"**
 
 ![image](https://github.com/user-attachments/assets/56a01756-6bf9-47d7-a82e-9ccf6cd5cc6e)
+
+---
 
 ### XFCE
 
@@ -121,19 +127,19 @@ After this, launch osu! and you'll immediately notice the game runs way better.
 
 If you have issues with tablet on Hyprland, see [this](https://github.com/NelloKudo/osu-winello/wiki/Tablet-problems#hyprland-issues-with-opentabletdriver).
 
+---
+
 ### MangoWM
 
 MangoWM allows setting tearing with the following syntax:
 ```
 windowrule=force_tearing:1,appid:osu!.exe
 ```
+---
 
 ### X11 Window Managers (i3, bspwm etc..)
 
 If you use `picom` for compositor in your configuration, setting `unredir-if-possible = true` in picom's config file will make sure it turns off when fullscreen apps (like osu!) are launched.
-
-
----
 
 ## Optimizing Performance
 
@@ -143,9 +149,10 @@ One way to optimize osu! and prevent lag/stutters is using [gamemode](https://gi
 
 - Install it with your package manager: ex. `sudo apt install gamemode`
 - Add yourself to the gamemode group: `sudo gpasswd -a $USER gamemode`
-- Add `gamemoderun` to your `LAUNCH_ARGS` with: `nano ~/.local/share/osuconfig/configs/example.cfg`
+- Add `gamemoderun` to your `PRE_LAUNCH_ARGS` with: `osu-wine --edit-config`
 
-![image](https://github.com/user-attachments/assets/766e1b22-4a7c-46d8-a3cd-16be12ee0499)
+<img width="327" height="63" alt="image" src="https://github.com/user-attachments/assets/b48d8db9-c127-48d1-abcd-c0f81a596c02" />
+
 
 Save with `ctrl+x`, try launching osu! and see if it runs any better.
 - If you feel like it introduced input lag, make sure to remove gamemode.
@@ -157,15 +164,7 @@ cat /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
 ```
 If it didn't, please troubleshoot more at [here](https://wiki.archlinux.org/title/GameMode) or consider using something else like [auto-cpufreq](https://github.com/AdnanHodzic/auto-cpufreq).
 
-### NTSync
-
-WARNING: NTSync may cause random freezes in the song selection.
-
-Our `wine-osu` supports [NTSync](https://gitlab.winehq.org/wine/wine/-/merge_requests/7226), the new alternative to esync/fsync: to use it, please make sure you're on Kernel >= 6.14 with the module loaded or on a patched kernel like `CachyOS`, `Nobara` or `Xanmod`.
-
-Enabling it only takes setting `WINENTSYNC=1` in config files: `nano ~/.local/share/osuconfig/configs/example.cfg`
-
-![image](https://github.com/user-attachments/assets/95edd6de-1976-4d61-996a-13e001695d36)
+---
 
 ### Realtime permissions
 
