@@ -105,10 +105,6 @@ Another alternative is using `picom` instead, which works even better (and it's 
 
 ## Window Managers
 
-### X11 Window Managers (i3, bspwm etc..)
-
-If you use `picom` for compositor in your configuration, setting `unredir-if-possible = true` in picom's config file will make sure it turns off when fullscreen apps (like osu!) are launched.
-
 ### Hyprland
 
 >P.S: Hyprland configs change pretty often, so if the instructions below become outdated, please refer to the Hyprland wiki.
@@ -124,6 +120,18 @@ windowrule = match:class .*osu.*, immediate 1
 After this, launch osu! and you'll immediately notice the game runs way better.
 
 If you have issues with tablet on Hyprland, see [this](https://github.com/NelloKudo/osu-winello/wiki/Tablet-problems#hyprland-issues-with-opentabletdriver).
+
+### MangoWM
+
+MangoWM allows setting tearing with the following syntax:
+```
+windowrule=force_tearing:1,appid:osu!.exe
+```
+
+### X11 Window Managers (i3, bspwm etc..)
+
+If you use `picom` for compositor in your configuration, setting `unredir-if-possible = true` in picom's config file will make sure it turns off when fullscreen apps (like osu!) are launched.
+
 
 ---
 
